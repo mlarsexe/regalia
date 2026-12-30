@@ -6,7 +6,7 @@
 
 **Run it on your computer.** Explore an AI management dashboard without a hosted account, provider connection, API key, server or installer. [Open the local preview](Preview.html) · [Launch Regalia](Regalia.html) · [18 main screens and 4 optional walkthroughs](SCREENS.md)
 
-Regalia gives you one place to see what your assistant has been asked to do, which results need a decision and what evidence supports them. Dot is the default name of your primary coordinator. Change it in **Settings**. Optional delegates can contribute to the same task history. Names are cosmetic. Regalia does not connect providers or run agents.
+Regalia was originally designed around the workflow of **Dot, the personal AI assistant in ChatGPT**. It gives you one place to see what your assistant has been asked to do, which results need a decision, and what evidence supports them. The dashboard itself is provider-neutral: you can adapt the documented local handoff workflow to other assistants, such as Claude or Grok, when they can read and produce the required files. These are illustrative possibilities, not built-in or independently verified integrations. The default coordinator display name is Dot; change it in **Settings**. Optional delegates can contribute to the same task history. Regalia is an independent project, not an official product of or endorsed by any assistant provider. It does not connect providers or run agents.
 
 ![Overview of progress and blockers across three fictional projects](screens/demo.png)
 

@@ -4,11 +4,11 @@ Original release material by mlars.exe · [MIT License](LICENSE)
 
 ## Proposed repository description
 
-Local AI management dashboard for one coordinator and optional delegates. Review task evidence, research, recurring work and handoffs on your computer.
+Local-first AI management dashboard originally designed around ChatGPT Dot workflows, with provider-neutral file handoffs for other assistants. Review tasks, research and evidence on your computer.
 
 ## Proposed announcement
 
-Run Regalia locally and explore the fictional studio without an account or AI provider. Start with Dot, rename your coordinator or describe the delegate roles it manages. You can see what’s open, what failed and where a decision is needed without asking for a status update on every task.
+Run Regalia locally and explore the fictional studio without an account or AI provider. Originally designed around the Dot personal assistant in ChatGPT, Regalia is independent and can be adapted to other assistants such as Claude or Grok using the documented local file handoff when supported. Rename the default coordinator or describe delegate roles. No provider integration is built in or independently verified. You can see what’s open, what failed and where a decision is needed without asking for a status update on every task.
 
 Start with [Overview](screens/demo.png). The [18-screen tour](Preview.html) follows three fictional projects into Agent Command, where you can trace reported skill use to a task. See how four duplicates affected a market scan, why only three opportunities made the shortlist and what a reviewer checked. Explore the report and choose how your workspace looks.
 
