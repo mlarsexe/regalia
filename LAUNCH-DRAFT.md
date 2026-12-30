@@ -10,9 +10,9 @@ Local-first AI management dashboard originally designed around ChatGPT Dot workf
 
 Run Regalia locally and explore the fictional studio without an account or AI provider. Originally designed around the Dot personal assistant in ChatGPT, Regalia is independent and can be adapted to other assistants such as Claude or Grok using the documented local file handoff when supported. Rename the default coordinator or describe delegate roles. No provider integration is built in or independently verified. You can see what’s open, what failed and where a decision is needed without asking for a status update on every task.
 
-Start with [Overview](screens/demo.png). The [18-screen tour](Preview.html) follows three fictional projects into Agent Command, where you can trace reported skill use to a task. See how four duplicates affected a market scan, why only three opportunities made the shortlist and what a reviewer checked. Explore the report and choose how your workspace looks.
+Start with [Overview](screens/01-overview/01-demo.png). The [grouped 22-screen gallery](SCREENS.md) follows three fictional projects into Agent Command, where you can trace reported skill use to a task. See how four duplicates affected a market scan, why only three opportunities made the shortlist and what a reviewer checked. Explore the report and choose how your workspace looks.
 
-[Four optional walkthroughs](Preview.html#Optional) show a recurring calendar, an individual contribution, a local proposal and a restored workspace. See how a successor can pick up a pending decision without reopening completed work.
+[Four additional walkthroughs](SCREENS.md) show a recurring calendar, an individual contribution, a local proposal and a restored workspace. See how a successor can pick up a pending decision without reopening completed work.
 
 Regalia supports a reviewed local JSON exchange. One scoped proposal can carry an assistant’s result, source, method, report edition and recurring attempt. You decide what to record and whether to accept it. An inspected backup preserves context for a compatible successor. The optional helper uses Node 24. The dashboard runs without it.
 

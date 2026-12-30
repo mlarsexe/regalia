@@ -4,13 +4,19 @@
 **Preview 09** · Edition 08 runtime · [MIT License](LICENSE)  
 `SPDX-License-Identifier: MIT`
 
-**Run it on your computer.** Explore an AI management dashboard without a hosted account, provider connection, API key, server or installer. [Open the local preview](Preview.html) · [Launch Regalia](Regalia.html) · [18 main screens and 4 optional walkthroughs](SCREENS.md)
+**Run it on your computer.** Explore an AI management dashboard without a hosted account, provider connection, API key, server or installer. [Open the local preview](Preview.html) · [Launch Regalia](Regalia.html) · [**Full screenshot gallery**](SCREENS.md)
 
 Regalia was originally designed around the workflow of **Dot, the personal AI assistant in ChatGPT**. It gives you one place to see what your assistant has been asked to do, which results need a decision, and what evidence supports them. The dashboard itself is provider-neutral: you can adapt the documented local handoff workflow to other assistants, such as Claude or Grok, when they can read and produce the required files. These are illustrative possibilities, not built-in or independently verified integrations. The default coordinator display name is Dot; change it in **Settings**. Optional delegates can contribute to the same task history. Regalia is an independent project, not an official product of or endorsed by any assistant provider. It does not connect providers or run agents.
 
-![Overview of progress and blockers across three fictional projects](screens/demo.png)
+![Overview of progress and blockers across three fictional projects](screens/01-overview/01-demo.png)
 
-**Local handoff and recovery.** Give your coordinator a task through a scoped JSON file. Review a proposal before recording it and decide separately whether to close the task. Restore an inspected backup into an independent copy for a successor. [See the four optional walkthroughs](Preview.html#Optional) · [Follow the handoff steps](OPERATING.md)
+## Screenshot tour
+
+[Overview](SCREENS.md#01-overview) · [Work board](SCREENS.md#02-work-board) · [Agent Command](SCREENS.md#03-agent-command) · [Field notes](SCREENS.md#04-field-notes) · [Projects](SCREENS.md#05-projects) · [Settings](SCREENS.md#06-settings) · [Handoff and restore](SCREENS.md#07-local-handoff-and-restore)
+
+All 22 captures are now grouped by section, with related Agent Command and Skills views together. [Browse the numbered screenshot folders](screens/).
+
+**Local handoff and recovery.** Give your coordinator a task through a scoped JSON file. Review a proposal before recording it and decide separately whether to close the task. Restore an inspected backup into an independent copy for a successor. [See the additional walkthroughs](SCREENS.md) · [Follow the handoff steps](OPERATING.md)
 
 ## Start here
 
@@ -21,7 +27,7 @@ Regalia was originally designed around the workflow of **Dot, the personal AI as
 
 ## Find your way around
 
-[Navigation map and controls](GUIDE.md) · [Overview and project work](Preview.html#Workspace) · [Eight Agent Command tabs](Preview.html#Agent) · [Five Skills views](Preview.html#Skills) · [Research and decisions](Preview.html#Research) · [Settings](Preview.html#Customize)
+[Navigation map and controls](GUIDE.md) · [Overview](Preview.html#Overview) · [Project work](Preview.html#Projects) · [Eight Agent Command tabs](Preview.html#Agent) · [Five Skills views](Preview.html#Skills) · [Research and decisions](Preview.html#Research) · [Settings](Preview.html#Customize)
 
 Start in **Brief** for open decisions. **Log** filters the saved work history. **Recurring** compares plans with evidence in a list or calendar. **Agents** maps roles to contributors. **Skills** shows reported uses by task and supports reviewed archiving. **Resources** opens the shared reference notes. **Info & workflows** describes who does what. **Recovery** groups failed attempts and retries and links to the next safe action.
 
@@ -37,9 +43,9 @@ Use **Updates → Refresh saved workspace** to reread the current local save. It
 | Project 2 | Which planner should lead the preview? | 17 of 28 fictional readers chose the weekly grid. See the separate failed link check and successful 12-file retest. Rights still need review. |
 | Project 3 | Which organizer should be prototyped? | 14 of 24 sample requests favored adjustable dividers. One of five drawer tests failed. The next step is a smaller corner test. |
 
-Open [the research report](screens/edition.png) or search **Field Notes** for “Rowan”. Use **Agent command → Agents** to follow Pip to Contract screening and see its reported use. Compare a planned check with actual sample attempts under **Recurring**. Four reported attempts cover two reported slots. Free-text cadence cannot establish how many runs were due.
+Open [the research report](screens/04-field-notes/02-edition.png) or search **Field Notes** for “Rowan”. Use **Agent command → Agents** to follow Pip to Contract screening and see its reported use. Compare a planned check with actual sample attempts under **Recurring**. Four reported attempts cover two reported slots. Free-text cadence cannot establish how many runs were due.
 
-The [Work board](screens/board.png) and Agent Command use the same tasks. The [project view](screens/arc.png) keeps activity counts separate from the research sample. In Project 2’s analytics table, June 10 is unknown and June 13 is zero. The six known days total 37 sample downloads. No cross-project sum is implied.
+The [Work board](screens/02-workboard/01-board.png) and Agent Command use the same tasks. The [project view](screens/05-projects/01-arc.png) keeps activity counts separate from the research sample. In Project 2’s analytics table, June 10 is unknown and June 13 is zero. The six known days total 37 sample downloads. No cross-project sum is implied.
 
 ## Bring your own assistant
 
@@ -92,12 +98,12 @@ The projects, people and activity in the examples and screenshots are fictional.
 
 | Feature | Runtime coverage | Where to look |
 | --- | --- | --- |
-| Portfolio and daily work | Retained from 08 | Overview, Work board and one project detail lead the tour. |
+| Portfolio and daily work | Retained from 08 | Overview and Work board lead; the project detail appears in Projects. |
 | Agent Command | All eight tabs retained in order | The five Skills views sit together within the command chapter. |
 | Research and settings | Unchanged | The report explains the shortlist decision. Settings closes the main tour. |
-| Calendar, contributor evidence, handoff and restore | Unchanged | Four optional walkthroughs keep these details accessible. |
+| Calendar, contributor evidence, handoff and restore | Unchanged | Four additional walkthroughs sit with their related sections. |
 
-This preview reorganizes the documentation and gallery. All 22 images and the app are the original edition 08 files. No schema migration is needed. Keep your earlier workspace file in place. Opening a copy at another location can select separate browser storage.
+The gallery groups all captures in navigation order. All 22 images and the app are the original edition 08 files. No schema migration is needed. Keep your earlier workspace file in place. Opening a copy at another location can select separate browser storage.
 
 ## Maintain a separate neutral release
 
