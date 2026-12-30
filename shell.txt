@@ -1,0 +1,5 @@
+<a class="skip" href="#content">Skip to content</a>
+<p id="error" role="alert" hidden></p><main id="welcome" tabindex="-1">Checking local storage…</main><div id="shell" hidden><aside id="rail"></aside><div id="workspace"><header id="top"></header><main id="content" tabindex="-1"></main></div></div>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<dialog id="drawer" aria-label="Studio navigation"></dialog>
+<div id="notice" role="status" aria-live="polite"></div>

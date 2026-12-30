@@ -1,0 +1,27 @@
+# Regalia · preview announcement draft
+
+Original release material by mlars.exe · [MIT License](LICENSE)
+
+## Proposed repository description
+
+Local AI management dashboard for one coordinator and optional delegates. Review task evidence, research, recurring work and handoffs on your computer.
+
+## Proposed announcement
+
+Run Regalia locally and explore the fictional studio without an account or AI provider. Start with Dot, rename your coordinator or describe the delegate roles it manages. You can see what’s open, what failed and where a decision is needed without asking for a status update on every task.
+
+Start with [Overview](screens/demo.png). The [18-screen tour](Preview.html) follows three fictional projects into Agent Command, where you can trace reported skill use to a task. See how four duplicates affected a market scan, why only three opportunities made the shortlist and what a reviewer checked. Explore the report and choose how your workspace looks.
+
+[Four optional walkthroughs](Preview.html#Optional) show a recurring calendar, an individual contribution, a local proposal and a restored workspace. See how a successor can pick up a pending decision without reopening completed work.
+
+Regalia supports a reviewed local JSON exchange. One scoped proposal can carry an assistant’s result, source, method, report edition and recurring attempt. You decide what to record and whether to accept it. An inspected backup preserves context for a compatible successor. The optional helper uses Node 24. The dashboard runs without it.
+
+There is no provider connection, live agent monitoring or automatic delegation. Reported activity is not authenticated. Use non-sensitive material and protect plain-text backups.
+
+## Ideas for later
+
+With explicit approval, future versions could add source repository activity, calendar or task tools, spreadsheets, local files and platform APIs. Secure remote or mobile viewing would need separate protections. These are possibilities only. No connector or delivery date is promised.
+
+## Scope
+
+The release includes fictional examples and screenshots. No private workspace data, bundled runtime, connected provider or support commitment is included. See the [README](README.md) for setup and the [license](LICENSE) for terms and warranty disclaimer.
