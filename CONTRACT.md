@@ -14,6 +14,12 @@ The workspace catalog travels in each scoped packet, including status history wh
 
 **Compatibility gate** — Edition 08 reads edition 07. Edition 07 rejects an extended snapshot or handoff after a catalog change, including after restoration. Use matching edition 08 readers and helper for that state. Preserve the earlier local file and backup separately. Do not strip history to downgrade.
 
+## Optional project activity v1
+
+A snapshot may contain projectActivity with exactly version (1) and records (maximum 400). Each record has a fresh UUID id, existing project UUID, kind (Search, Proposal, Contract, Credit), title, kind-specific status, observed (calendar date or null), source, screened, retained and delta. Text and numbers are bounded. Only Search may store screened/retained nonnegative integers, and retained cannot exceed screened. Unknown is null, not zero. Unavailable Search requires both counts null. Only Credit may store a signed integer delta; Credit is nonnegative, Debit nonpositive, Unknown null. Other numeric fields are null. Activity dates cannot be later than the workspace day. Records are manual local observations; no external verification, provider action, balance or unique job inference. A proposal or contract row is one recorded event. An explicit local append saves through the normal revision guard; the previous snapshot remains recoverable. No automatic records are added to existing/empty workspaces. Fresh fictional Project 1 includes sample rows; the demo export still provides the base example, not an activity backup.
+
+The backup envelope remains daymark-backup-2. New readers accept earlier snapshots without projectActivity; earlier readers do not accept the new extended record. An unextended prior snapshot remains readable by its compatible earlier version. Legacy backup-1 refuses this field. Restore into a distinct workspace retains record IDs, references and values; no overwrite. Single-task handoff excludes this project-wide member so packet scope remains unchanged. Its base digest still covers the entire existing workspace, making an older unrecorded proposal stale after an activity append.
+
 ## One snapshot per workspace
 
 | Field | Contract |

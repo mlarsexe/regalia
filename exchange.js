@@ -23,6 +23,8 @@ const Exchange=(()=>{
    const view={...w,projects:w.projects.filter(p=>p.id===project),tasks:[task],routines,
      checks:w.checks.filter(c=>routines.some(r=>r.id===c.rule)),notes:related(w.notes),resources:related(w.resources),
      assistant:{name:profile.name,origins:profile.origins,log:profile.log.filter(r=>r.event.task===key)}};
+   // Project-wide activity is intentionally outside a single-task handoff.
+   delete view.projectActivity;
    const payload={format:'daymark-handoff-1',base:await digest(json(w)),scope,operations:C.playbook(),view:C.check(view)};
    return json({...payload,sha256:await digest(json(payload))});
  }

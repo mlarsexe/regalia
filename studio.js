@@ -53,10 +53,10 @@ const title=(s,x='')=>`<div class="spread wrap"><h2>${s}</h2>${x}</div>`;
 const addProject=()=>action('addproject','New project','btn','plus');
 const addTask=()=>action('addtask','New task','btn primary','plus');
 function rail(mobile=false){
- const nav=key=>`<a class="nav" href="#${key}" ${route()===key?'aria-current="page"':key==='command'&&inCommand(route())&&route()!=='files'?'aria-current="location" data-section="current"':''}>${icon(key)}<span>${esc(({board:'Work board',command:'Agent command',notes:'Field notes'})[key]||routes[key])}</span></a>`;
+ const nav=key=>`<a class="nav" href="#${key}" ${route()===key?'aria-current="page"':key==='command'&&inCommand(route())&&route()!=='files'?'aria-current="location" data-section="current"':''}>${icon(key)}<span>${esc(({board:'Work board',command:'Agent Command',notes:'Field notes'})[key]||routes[key])}</span></a>`;
  const projects=db.projects.map(p=>`<a class="nav projectnav" href="#analytics/${p.id}" ${route()==='analytics'&&projectId===p.id?'aria-current="page"':''}>${icon(['arc','folio','grove'][p.color],17)}<span>${esc(p.name)}</span></a>`).join('');
  return `<div class="railinner"><div class="spread"><a class="logo" href="#home">${logo}Regalia</a>${mobile?ib('exit','Close menu','close'):''}</div>
- <nav aria-label="Workspace"><p class="eyebrow">Workspace</p>${['home','board','command','notes','files'].map(nav).join('')}</nav>
+ <nav aria-label="Workspace"><p class="eyebrow">Workspace</p>${['home','board','notes','files','command'].map(nav).join('')}</nav>
  <nav aria-label="Projects"><p class="eyebrow">Projects</p>${projects||addProject()}</nav>
  <div class="bottom">${action('snapshot','Snapshot details','nav','demo')}${nav('settings')}<div class="localstatus"><small>${db.mode==='demo'?'Fictional demo':'Local workspace'} · v${db.revision}</small>${creatorCredit}</div></div></div>`;
 }
@@ -148,12 +148,31 @@ function boardView(){
  const list=rows.filter(t=>t.stage===s);
  return `<section class="lane">${title(s,tag(list.length))}<div class="tickets" role="region" aria-label="${s} tasks" tabindex="0">${list.map(t=>`<button class="ticket card" data-do="task:${t.id}">${tag(project(t.project).name,colors[project(t.project).color])}<strong>${esc(t.title)}</strong><div class="row">${avatar(t.owner,project(t.project).color)}<small>${esc(t.owner)}${t.due?' · Due '+t.due:''}</small></div></button>`).join('')||note('No tasks')}</div><small class="hint" hidden></small></section>`;}).join('')}</div>`}`;
 }
+const projectSections=new Map();
+function projectDisclosure(key,label,body){
+ const open=projectSections.get(db.id+'|'+projectId+'|'+key)!==false;
+ return '<details class="card project-disclosure" data-project-section="'+key+'" '+(open?'open':'')+'><summary><strong>'+label+'</strong>'+icon('right',16)+'</summary><div class="project-section-body">'+body+'</div></details>';
+}
+function projectActivityRows(p){return (db.projectActivity?.records||[]).filter(r=>r.project===p.id);}
+function activityTable(rows,search=false){
+ if(!rows.length)return note('No recorded activity for this section.');
+ return '<div class="table" tabindex="0" role="region" aria-label="'+(search?'Reported searches':'Reported activity')+'"><table><thead><tr><th scope="col">Item / source</th><th scope="col">Status</th><th scope="col">Observed date</th>'+(search?'<th scope="col">Screened</th><th scope="col">Retained</th>':'<th scope="col">Credit change</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row"><span class="stack"><strong>'+esc(r.title)+'</strong><small>'+esc(r.kind)+' · '+esc(r.source)+'</small></span></th><td>'+tag(r.status)+'</td><td>'+esc(r.observed??'Unknown')+'</td>'+(search?'<td>'+(r.screened??'Unknown')+'</td><td>'+(r.retained??'Unknown')+'</td>':'<td>'+(r.kind==='Credit'?(r.delta==null?'Unknown':(r.delta>0?'+':'')+r.delta):'—')+'</td>')+'</tr>').join('')+'</tbody></table></div>';
+}
 function analytics(){
  const p=project(projectId),related=type=>db[type].filter(r=>r.project===projectId).slice(0,2).map(r=>recordLine(type,r)).join(''),tasks=db.tasks.filter(t=>t.project===projectId&&t.stage!=='Done');
- return `<div class="grid hero">${chart(p)}<section class="card section" ><div class="row">${tile(p)}<div class="stack"><h2>${esc(p.name)}</h2><small>Lead · ${esc(p.lead)}</small></div></div>${progress(p)}${note(!p.daily?'Completion dates count tasks currently marked Done. No activity before project creation is assumed.':'Fictional daily counts · June '+(days===7?'8':'1')+'–14, 2026. Only recorded days count toward the total.')}${db.notes.find(n=>n.project===projectId)?`<div class="block stack"><small>Decision from Field notes</small><strong>${esc(db.notes.find(n=>n.project===projectId).decision)}</strong></div>`:''}${action('projectboard','Open project board','btn','board')}</section></div>
- <section class="card">${title('Project evidence')}${workEntries().filter(r=>r.event.work.report&&taskBy(r.event.task).project===projectId).slice(0,2).map(r=>workButton(r.event,r.event.work.report.title+' · Edition '+r.event.work.report.edition,'report')).join('')}${related('notes')+related('resources')||note('No workspace notes or resources yet.')}</section>
- <section class="card">${title('Open tasks',addTask())}${tasks.map(t=>taskLine(t)).join('')||note('No open tasks.')}</section>`;
+ const rows=projectActivityRows(p),jobs=rows.filter(r=>r.kind!=='Search'),searches=rows.filter(r=>r.kind==='Search'),credits=jobs.filter(r=>r.kind==='Credit'),known=credits.filter(r=>r.delta!==null),delta=known.reduce((n,r)=>n+r.delta,0);
+ const evidence=workEntries().filter(r=>r.event.work.report&&taskBy(r.event.task).project===projectId).slice(0,2).map(r=>workButton(r.event,r.event.work.report.title+' · Edition '+r.event.work.report.edition,'report')).join('');
+ const next=tasks.find(t=>t.stage==='Blocked')||tasks.find(t=>t.stage==='In progress')||tasks[0];
+ const daily=series(p),measured=daily.filter(r=>r.y!==null),sum=measured.reduce((n,r)=>n+r.y,0);
+ return '<section class="section project-action"><div class="spread wrap"><div class="row">'+tile(p)+'<div class="stack"><h2>Next action</h2><small>'+esc(p.name)+' · Lead '+esc(p.lead)+'</small></div></div>'+action('addactivity','Record activity','btn','plus')+'</div>'+(next?taskLine(next):note('No open tasks.'))+(db.notes.find(n=>n.project===projectId)?'<div class="block stack"><small>Decision from Field notes</small><strong>'+esc(db.notes.find(n=>n.project===projectId).decision)+'</strong></div>':'')+'<div class="row wrap">'+action('projectboard','Open project board','btn','board')+addTask()+'</div></section>'+
+ projectDisclosure('analytics','Analytics overview','<div class="grid hero">'+chart(p)+'<section class="card section"><h3>Project progress</h3>'+progress(p)+note(!p.daily?'Completion dates count tasks currently marked Done. No activity before project creation is assumed.':'Fictional daily readings. Only recorded days count.')+'</section></div>')+
+ (jobs.length?projectDisclosure('jobs','Jobs & contract delivery',note('Locally reported activity, not connected to a provider. Events are not unique jobs or verified earnings.')+activityTable(jobs)):'')+
+ projectDisclosure('search','Search reports',activityTable(searches,true)+note('Search records report the stated scope only; unknown values are not zeros.'))+
+ projectDisclosure('metrics','All metrics','<div class="table" tabindex="0" aria-label="All daily metrics"><table><thead><tr><th scope="col">Date</th><th scope="col">'+esc(p.daily?p.metric:'Tasks marked Done')+'</th></tr></thead><tbody>'+daily.map(v=>'<tr><th scope="row">'+v.date+'</th><td>'+(v.y??'Unknown')+'</td></tr>').join('')+'</tbody></table></div>')+
+ projectDisclosure('aggregates','Reported aggregates','<div class="table" tabindex="0" aria-label="Reported aggregates"><table><tbody><tr><th scope="row">Known daily values · 14 days</th><td>'+(measured.length?sum:'Unknown')+' ('+measured.length+' of 14 days)</td></tr><tr><th scope="row">Recorded proposal events</th><td>'+jobs.filter(r=>r.kind==='Proposal').length+'</td></tr><tr><th scope="row">Recorded contract events</th><td>'+jobs.filter(r=>r.kind==='Contract').length+'</td></tr><tr><th scope="row">Known credit change subtotal</th><td>'+(known.length?(delta>0?'+':'')+delta:'Unknown')+' ('+known.length+' of '+credits.length+' credit records)</td></tr><tr><th scope="row">Account balance</th><td>Unknown</td></tr></tbody></table></div>'+note('No account balance, unique jobs, income or complete activity is inferred from these local records.'))+
+ '<section class="section project-sources">'+title('Related sources')+(evidence+related('notes')+related('resources')||note('No workspace notes or resources yet.'))+'</section><section class="card project-open-tasks">'+title('Open tasks',addTask())+(tasks.map(t=>taskLine(t)).join('')||note('No open tasks.'))+'</section>';
 }
+document.addEventListener('toggle',e=>{const key=e.target.dataset?.projectSection;if(key&&route()==='analytics'&&e.target.isConnected&&db){projectSections.set(db.id+'|'+projectId+'|'+key,e.target.open);if(key==='analytics'&&e.target.open)drawPlot();}},true);
 // Resolve by the recorded IDs only. Display names and project titles can change.
 const workEntries=()=>Core.profileOf(db).log.filter(r=>r.event.work).reverse();
 const roleOf=w=>db.agents.find(a=>a.id===w.actorId);
@@ -564,6 +583,10 @@ document.addEventListener('submit',e=>{
     const t=db.tasks.find(x=>x.id===id);
     return saveChange('task',{...v,due:v.due||null,project:t?.project||v.project,id:id||null},focus);
   }
+  if(kind==='projectActivity'){
+    const [kind,status]=v.type.split('|');const num=k=>{if(v[k]==='')return null;if(!/^-?\d+$/.test(v[k]))throw Error('Use a whole number or leave unknown blank.');return Number(v[k]);};
+    return saveChange('projectActivity',{project:id,kind,title:v.title,status,observed:v.observed||null,source:v.source,screened:num('screened'),retained:num('retained'),delta:num('delta')},focus);
+  }
   if(kind==='catalog'){
     const next=Core.change(db,'skillStatus',{skill:id,archived:!Core.archived(db,id),confirmed:v.confirmed==='on'});
     db=await Store.current(await Store.save(db,next));closePanel();
@@ -656,6 +679,10 @@ document.addEventListener('click',e=>{
    case 'up':case 'down':return saveChange('move',{id:value,step:key==='up'?-1:1},'rename:'+value);
    case 'new':newEntry(value);return;
    case 'log':form('checks','Record a manual check',note(stamp(db))+'<label>Outcome'+select('result',[['','Choose outcome'],...Core.outcomes.map(x=>[x,x])],'','Outcome')+'</label>'+field('detail','What was observed?',280),'Save outcome',value);return;
+   case 'addactivity':{
+    const entries=Object.entries(Core.activityStatuses).flatMap(([kind,statuses])=>statuses.map(status=>[kind+'|'+status,kind+' · '+status]));
+    form('projectActivity','Record project activity',field('title','Activity title',100)+'<label>Activity type and status'+select('type',entries,entries[0][0],'Activity type and status')+'</label><label>Observed date (blank if unknown)<input name="observed" type="date"></label>'+field('source','Source or evidence',160)+note('Search counts only for Search; leave other numbers blank. Credit change only for Credit, with signed debit or credit. Leave unknown values blank.')+'<label>Screened<input name="screened" type="number" step="1" min="0" max="10000000"></label><label>Retained<input name="retained" type="number" step="1" min="0" max="10000000"></label><label>Credit change<input name="delta" type="number" step="1" min="-10000000" max="10000000"></label>'+note('Adds a local record only. No provider action or submission.'),'Save activity',projectId);return;
+   }
    case 'addtask':editTask();return;
    case 'task':editTask(value);return;
    case 'blocked':category='Blocked';filter='';go('board');return;

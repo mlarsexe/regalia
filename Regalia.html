@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DyNy7WpUt7zbtLXmmKKTGIV+UpsN1+RGpB2FvbK/nZ8='; style-src 'sha256-4GsHXB077yVgdGdVMScrSS3w4R7pz76z4qfutJUtnPQ='; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"><meta name="author" content="mlars.exe"><meta name="referrer" content="no-referrer"><meta name="description" content="Regalia runs on your computer. Explore one configurable AI coordinator and optional delegates with no hosted account or provider. Review assignments, research and decisions via local JSON."><title>Regalia · Local AI workspace</title><style>*{box-sizing:border-box}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oFHBnPL2LyS+jbW1JfxnxplIouMIzdijYOFVkbYvRxA='; style-src 'sha256-kd+SwGvJEYO+kHOfMJW8JWpp2qKWJdcX0ofDymi72+c='; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"><meta name="author" content="mlars.exe"><meta name="referrer" content="no-referrer"><meta name="description" content="Regalia runs on your computer. Explore one configurable AI coordinator and optional delegates with no hosted account or provider. Review assignments, research and decisions via local JSON."><title>Regalia · Local AI workspace</title><style>*{box-sizing:border-box}
 :root{color-scheme:light;--bg:#f6f8fc;--panel:#fff;--ink:#162239;--sub:#52627a;--border:#dfe5ef;--soft:#f1f4f9;--blue:#235adc;--tint:#eaf1ff;--good:#087556;--mint:#e3f7ef;--warn:#ac4624;--peach:#fff0e7;--purple:#7440bc;--lilac:#f1eafe;--pad:23px;--gap:19px;--shadow:0 2px 4px #13234204;--rail:232px;font:15px/1.48 "Segoe UI",system-ui,sans-serif}
 :root[data-theme=Dark]{color-scheme:dark;--bg:#10151f;--panel:#191f2c;--ink:#f3f6ff;--sub:#b0bed3;--border:#313c50;--soft:#232d3e;--blue:#8cb5ff;--tint:#223961;--good:#76e4be;--mint:#163e36;--warn:#ffb598;--peach:#452c27;--purple:#cdacff;--lilac:#372951;--shadow:none}
 :root[data-density=compact]{--pad:16px;--gap:13px}
@@ -242,6 +242,20 @@ tbody th {position:static;background:var(--panel);font-weight:500}
 @media(max-width:650px){#top .mobile b,#top .link svg{display:none}#top .row{gap:3px}#top{padding-inline:8px}#top .link{font-size:13px}}
 @media(max-width:410px){#top .tag{display:none}}
 .localstatus{padding:12px;border-top:1px solid var(--border)}.localstatus .creator-credit{margin:4px 0 0}.localstatus small:first-child:before{display:inline-block;content:"";width:7px;height:7px;border-radius:10px;background:var(--good);margin-right:7px}#top .mobile b{display:inline}#top .mobile{min-width:0}@media(max-width:350px){#top .mobile b{display:none}}
+
+/* Project panels: shared disclosure header, default open. Static decision and source blocks remain visible. */
+.project-disclosure{padding:0;overflow:hidden}
+.project-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:16px 20px;list-style:none}
+.project-disclosure>summary::-webkit-details-marker{display:none}
+.project-disclosure[open]>summary{border-bottom:1px solid var(--border)}
+.project-disclosure[open]>summary svg{transform:rotate(90deg)}
+.project-disclosure>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+.project-section-body{padding:16px 20px;display:grid;gap:14px;min-width:0}
+.project-action,.project-sources{padding:6px 0;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0}
+.project-disclosure[data-project-section="analytics"]>.project-section-body .card{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.project-section-body .table{max-width:100%;overflow:auto}
+.project-section-body th[scope=row]{text-align:left}
+@media(max-width:600px){.project-disclosure>summary,.project-section-body{padding:12px}}
 </style></head><body><a class="skip" href="#content">Skip to content</a>
 <p id="error" role="alert" hidden></p><main id="welcome" tabindex="-1">Checking local storage…</main><div id="shell" hidden><aside id="rail"></aside><div id="workspace"><header id="top"></header><main id="content" tabindex="-1"></main></div></div>
 <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
@@ -619,6 +633,7 @@ const Core=(()=>{
  }
  function day(x){need(typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x),'Use a calendar date from 2000 to 2099.');instant(x+'T00:00:00.000Z');}
  const stages=['Ready','In progress','Blocked','Done'], outcomes=['Reviewed','Skipped','Needs review','Failed'];
+ const activityStatuses=Object.freeze({Search:Object.freeze(['Screened','Unavailable']),Proposal:Object.freeze(['Draft','Submitted','Accepted','Rejected','Withdrawn','Unknown']),Contract:Object.freeze(['Waiting','Active','Completed','Cancelled','Unknown']),Credit:Object.freeze(['Credit','Debit','Unknown'])});
  const validDigest=h=>typeof h==='string'&&/^[0-9a-f]{64}$/.test(h);
  const profileOf=w=>w.assistant||{name:'Dot',origins:[],log:[]};
  const latest=(w,task)=>profileOf(w).log.findLast(rec=>rec.event.task===task)?.event;
@@ -729,7 +744,7 @@ const Core=(()=>{
  const archived=(w,skill)=>w.skillChanges?.findLast(c=>c.skill===skill)?.archived===true;
  function check(w){
    const hasAssistant=Object.hasOwn(w,'assistant');
-   shape(w,'schema id mode name at revision theme density day historyFrom projects tasks routines checks skills agents notes resources'+(hasAssistant?' assistant':'')+(Object.hasOwn(w,'skillChanges')?' skillChanges':''));
+   shape(w,'schema id mode name at revision theme density day historyFrom projects tasks routines checks skills agents notes resources'+(hasAssistant?' assistant':'')+(Object.hasOwn(w,'skillChanges')?' skillChanges':'')+(Object.hasOwn(w,'projectActivity')?' projectActivity':''));
    need(w.schema===1 && validId(w.id) && ['demo','local'].includes(w.mode)&&Number.isSafeInteger(w.revision)&&w.revision>=1);
    need(['Light','Dark'].includes(w.theme)&&['comfortable','compact'].includes(w.density));
    text(w.name,60);instant(w.at);day(w.day);day(w.historyFrom);need(w.historyFrom<=w.day);
@@ -826,6 +841,26 @@ const Core=(()=>{
    list(w.resources,'project name kind body',r=>{
      need(projects.has(r.project));text(r.name);text(r.kind,48);text(r.body,800,true);
    });
+   if(Object.hasOwn(w,'projectActivity')){
+     const a=w.projectActivity;shape(a,'version records');need(a.version===1,'Unsupported project activity version.');
+     const count=v=>v===null||Number.isSafeInteger(v)&&v>=0&&v<=10000000;
+     list(a.records,'project kind title status observed source screened retained delta',r=>{
+       need(projects.has(r.project)&&Object.hasOwn(activityStatuses,r.kind)&&activityStatuses[r.kind].includes(r.status),'Invalid project activity status or project.');
+       text(r.title,100);text(r.source,160);
+       if(r.observed!==null){day(r.observed);need(r.observed<=w.day,'Activity date is in the future.');}
+       need(count(r.screened)&&count(r.retained));
+       if(r.kind==='Search'){
+         need(r.delta===null&&(r.screened===null?r.retained===null:r.retained===null||r.retained<=r.screened));
+         if(r.status==='Unavailable')need(r.screened===null&&r.retained===null);
+       }else{
+         need(r.screened===null&&r.retained===null);
+         if(r.kind==='Credit'){
+           need(r.delta===null||Number.isSafeInteger(r.delta)&&Math.abs(r.delta)<=10000000);
+           need(r.status==='Unknown'?r.delta===null:r.delta!==null&&(r.status==='Credit'?r.delta>=0:r.delta<=0));
+         }else need(r.delta===null);
+       }
+     },400);
+   }
    checkContributions(w,ids);
    return w;
  }
@@ -851,7 +886,23 @@ const Core=(()=>{
      if(last&&result)w.checks.push({id:uid(),rule:id,date:last,result,detail:observation});
      return {...r,id,project:bind(r.project)};
    });
-   if(mode==='demo')populateStudio(w);
+   if(mode==='demo'){
+     populateStudio(w);
+     const p=bind('arc'),src='Fictional example: earlier June activity, separate from the current shortlist';
+     const row=(kind,title,status,observed,delta=null,screened=null,retained=null,source=src)=>({id:uid(),project:p,kind,title,status,observed,source,screened,retained,delta});
+     w.projectActivity={version:1,records:[
+       row('Search','Saved brief reconciliation','Screened','2026-06-14',null,36,3,'Fictional June 8–14 corrected shortlist: 40 rows, 4 duplicates'),
+       row('Search','Follow-up availability check','Unavailable',null,null,null,null,'Fictional: no confirmed date or source result'),
+       row('Proposal','Inventory review brief','Submitted','2026-06-04'),
+       row('Proposal','Reference index brief','Rejected','2026-06-03'),
+       row('Proposal','Layout review brief','Accepted','2026-06-02'),
+       row('Contract','Layout review deliverable','Completed','2026-06-07'),
+       row('Contract','Inventory review agreement','Unknown',null),
+       row('Credit','Earlier sample allowance','Credit','2026-06-01',20),
+       row('Credit','Inventory review proposal','Debit','2026-06-04',-4),
+       row('Credit','Reference index proposal','Unknown','2026-06-03')
+     ]};
+   }
    return check(w);
  }
  function populateStudio(w){
@@ -925,6 +976,9 @@ const Core=(()=>{
      if(v.id!==null)need(task.project===v.project);
      Object.assign(task,{...v,id:task.id,doneOn});if(v.id===null)w.tasks.unshift(task);
      if(latest(w,task.id))record(w,manual(w,task.id,'edited','Workboard edit · '+v.stage,'Manual status or scope change. Earlier review no longer applies.'));
+   }else if(type==='projectActivity'){
+     shape(v,'project kind title status observed source screened retained delta');
+     (w.projectActivity??={version:1,records:[]}).records.unshift({...v,id});
    }else if(type==='skillStatus'){
      shape(v,'skill archived confirmed');
      need(v.confirmed===true&&v.archived!==archived(w,v.skill),'Review the current skill status first.');
@@ -962,7 +1016,7 @@ const Core=(()=>{
    if(type==='routines')w.routines.sort((a,b)=>(a.next||'z').localeCompare(b.next||'z'));
    return check(w);
  }
- return Object.freeze({create,check,change,decode,calendar,archived,validId,validDigest,profileOf,latest,playbook,eventShape,stages:Object.freeze(stages),outcomes:Object.freeze(outcomes)});
+ return Object.freeze({create,check,change,decode,calendar,archived,validId,validDigest,profileOf,latest,playbook,eventShape,activityStatuses,stages:Object.freeze(stages),outcomes:Object.freeze(outcomes)});
 })();
 if(typeof module!=='undefined')module.exports=Core;
 
@@ -992,6 +1046,8 @@ const Exchange=(()=>{
    const view={...w,projects:w.projects.filter(p=>p.id===project),tasks:[task],routines,
      checks:w.checks.filter(c=>routines.some(r=>r.id===c.rule)),notes:related(w.notes),resources:related(w.resources),
      assistant:{name:profile.name,origins:profile.origins,log:profile.log.filter(r=>r.event.task===key)}};
+   // Project-wide activity is intentionally outside a single-task handoff.
+   delete view.projectActivity;
    const payload={format:'daymark-handoff-1',base:await digest(json(w)),scope,operations:C.playbook(),view:C.check(view)};
    return json({...payload,sha256:await digest(json(payload))});
  }
@@ -1172,7 +1228,7 @@ const Store=(()=>{
     if(packet.format==='daymark-backup-2'){
       need(Object.keys(packet).join(',')==='format,operations,payload,sha256'&&JSON.stringify(packet.operations)===JSON.stringify(Core.playbook())&&sha256===await digest(JSON.stringify(body)),'Backup contract or checksum mismatch.');
     }else need(packet.format==='daymark-backup-1'&&Object.keys(packet).join(',')==='format,payload,sha256'&&sha256===await digest(packet.payload),'Backup format or checksum mismatch.');
-    const w=Core.decode(packet.payload);if(packet.format==='daymark-backup-1')need(!w.assistant);need(w.mode==='local','Demo imports are not allowed.');return w;
+    const w=Core.decode(packet.payload);if(packet.format==='daymark-backup-1')need(!w.assistant&&!w.projectActivity);need(w.mode==='local','Demo imports are not allowed.');return w;
   }
   async function importNew(raw,name){
     const w=await inspect(raw);
@@ -1514,10 +1570,10 @@ const title=(s,x='')=>`<div class="spread wrap"><h2>${s}</h2>${x}</div>`;
 const addProject=()=>action('addproject','New project','btn','plus');
 const addTask=()=>action('addtask','New task','btn primary','plus');
 function rail(mobile=false){
- const nav=key=>`<a class="nav" href="#${key}" ${route()===key?'aria-current="page"':key==='command'&&inCommand(route())&&route()!=='files'?'aria-current="location" data-section="current"':''}>${icon(key)}<span>${esc(({board:'Work board',command:'Agent command',notes:'Field notes'})[key]||routes[key])}</span></a>`;
+ const nav=key=>`<a class="nav" href="#${key}" ${route()===key?'aria-current="page"':key==='command'&&inCommand(route())&&route()!=='files'?'aria-current="location" data-section="current"':''}>${icon(key)}<span>${esc(({board:'Work board',command:'Agent Command',notes:'Field notes'})[key]||routes[key])}</span></a>`;
  const projects=db.projects.map(p=>`<a class="nav projectnav" href="#analytics/${p.id}" ${route()==='analytics'&&projectId===p.id?'aria-current="page"':''}>${icon(['arc','folio','grove'][p.color],17)}<span>${esc(p.name)}</span></a>`).join('');
  return `<div class="railinner"><div class="spread"><a class="logo" href="#home">${logo}Regalia</a>${mobile?ib('exit','Close menu','close'):''}</div>
- <nav aria-label="Workspace"><p class="eyebrow">Workspace</p>${['home','board','command','notes','files'].map(nav).join('')}</nav>
+ <nav aria-label="Workspace"><p class="eyebrow">Workspace</p>${['home','board','notes','files','command'].map(nav).join('')}</nav>
  <nav aria-label="Projects"><p class="eyebrow">Projects</p>${projects||addProject()}</nav>
  <div class="bottom">${action('snapshot','Snapshot details','nav','demo')}${nav('settings')}<div class="localstatus"><small>${db.mode==='demo'?'Fictional demo':'Local workspace'} · v${db.revision}</small>${creatorCredit}</div></div></div>`;
 }
@@ -1609,12 +1665,31 @@ function boardView(){
  const list=rows.filter(t=>t.stage===s);
  return `<section class="lane">${title(s,tag(list.length))}<div class="tickets" role="region" aria-label="${s} tasks" tabindex="0">${list.map(t=>`<button class="ticket card" data-do="task:${t.id}">${tag(project(t.project).name,colors[project(t.project).color])}<strong>${esc(t.title)}</strong><div class="row">${avatar(t.owner,project(t.project).color)}<small>${esc(t.owner)}${t.due?' · Due '+t.due:''}</small></div></button>`).join('')||note('No tasks')}</div><small class="hint" hidden></small></section>`;}).join('')}</div>`}`;
 }
+const projectSections=new Map();
+function projectDisclosure(key,label,body){
+ const open=projectSections.get(db.id+'|'+projectId+'|'+key)!==false;
+ return '<details class="card project-disclosure" data-project-section="'+key+'" '+(open?'open':'')+'><summary><strong>'+label+'</strong>'+icon('right',16)+'</summary><div class="project-section-body">'+body+'</div></details>';
+}
+function projectActivityRows(p){return (db.projectActivity?.records||[]).filter(r=>r.project===p.id);}
+function activityTable(rows,search=false){
+ if(!rows.length)return note('No recorded activity for this section.');
+ return '<div class="table" tabindex="0" role="region" aria-label="'+(search?'Reported searches':'Reported activity')+'"><table><thead><tr><th scope="col">Item / source</th><th scope="col">Status</th><th scope="col">Observed date</th>'+(search?'<th scope="col">Screened</th><th scope="col">Retained</th>':'<th scope="col">Credit change</th>')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row"><span class="stack"><strong>'+esc(r.title)+'</strong><small>'+esc(r.kind)+' · '+esc(r.source)+'</small></span></th><td>'+tag(r.status)+'</td><td>'+esc(r.observed??'Unknown')+'</td>'+(search?'<td>'+(r.screened??'Unknown')+'</td><td>'+(r.retained??'Unknown')+'</td>':'<td>'+(r.kind==='Credit'?(r.delta==null?'Unknown':(r.delta>0?'+':'')+r.delta):'—')+'</td>')+'</tr>').join('')+'</tbody></table></div>';
+}
 function analytics(){
  const p=project(projectId),related=type=>db[type].filter(r=>r.project===projectId).slice(0,2).map(r=>recordLine(type,r)).join(''),tasks=db.tasks.filter(t=>t.project===projectId&&t.stage!=='Done');
- return `<div class="grid hero">${chart(p)}<section class="card section" ><div class="row">${tile(p)}<div class="stack"><h2>${esc(p.name)}</h2><small>Lead · ${esc(p.lead)}</small></div></div>${progress(p)}${note(!p.daily?'Completion dates count tasks currently marked Done. No activity before project creation is assumed.':'Fictional daily counts · June '+(days===7?'8':'1')+'–14, 2026. Only recorded days count toward the total.')}${db.notes.find(n=>n.project===projectId)?`<div class="block stack"><small>Decision from Field notes</small><strong>${esc(db.notes.find(n=>n.project===projectId).decision)}</strong></div>`:''}${action('projectboard','Open project board','btn','board')}</section></div>
- <section class="card">${title('Project evidence')}${workEntries().filter(r=>r.event.work.report&&taskBy(r.event.task).project===projectId).slice(0,2).map(r=>workButton(r.event,r.event.work.report.title+' · Edition '+r.event.work.report.edition,'report')).join('')}${related('notes')+related('resources')||note('No workspace notes or resources yet.')}</section>
- <section class="card">${title('Open tasks',addTask())}${tasks.map(t=>taskLine(t)).join('')||note('No open tasks.')}</section>`;
+ const rows=projectActivityRows(p),jobs=rows.filter(r=>r.kind!=='Search'),searches=rows.filter(r=>r.kind==='Search'),credits=jobs.filter(r=>r.kind==='Credit'),known=credits.filter(r=>r.delta!==null),delta=known.reduce((n,r)=>n+r.delta,0);
+ const evidence=workEntries().filter(r=>r.event.work.report&&taskBy(r.event.task).project===projectId).slice(0,2).map(r=>workButton(r.event,r.event.work.report.title+' · Edition '+r.event.work.report.edition,'report')).join('');
+ const next=tasks.find(t=>t.stage==='Blocked')||tasks.find(t=>t.stage==='In progress')||tasks[0];
+ const daily=series(p),measured=daily.filter(r=>r.y!==null),sum=measured.reduce((n,r)=>n+r.y,0);
+ return '<section class="section project-action"><div class="spread wrap"><div class="row">'+tile(p)+'<div class="stack"><h2>Next action</h2><small>'+esc(p.name)+' · Lead '+esc(p.lead)+'</small></div></div>'+action('addactivity','Record activity','btn','plus')+'</div>'+(next?taskLine(next):note('No open tasks.'))+(db.notes.find(n=>n.project===projectId)?'<div class="block stack"><small>Decision from Field notes</small><strong>'+esc(db.notes.find(n=>n.project===projectId).decision)+'</strong></div>':'')+'<div class="row wrap">'+action('projectboard','Open project board','btn','board')+addTask()+'</div></section>'+
+ projectDisclosure('analytics','Analytics overview','<div class="grid hero">'+chart(p)+'<section class="card section"><h3>Project progress</h3>'+progress(p)+note(!p.daily?'Completion dates count tasks currently marked Done. No activity before project creation is assumed.':'Fictional daily readings. Only recorded days count.')+'</section></div>')+
+ (jobs.length?projectDisclosure('jobs','Jobs & contract delivery',note('Locally reported activity, not connected to a provider. Events are not unique jobs or verified earnings.')+activityTable(jobs)):'')+
+ projectDisclosure('search','Search reports',activityTable(searches,true)+note('Search records report the stated scope only; unknown values are not zeros.'))+
+ projectDisclosure('metrics','All metrics','<div class="table" tabindex="0" aria-label="All daily metrics"><table><thead><tr><th scope="col">Date</th><th scope="col">'+esc(p.daily?p.metric:'Tasks marked Done')+'</th></tr></thead><tbody>'+daily.map(v=>'<tr><th scope="row">'+v.date+'</th><td>'+(v.y??'Unknown')+'</td></tr>').join('')+'</tbody></table></div>')+
+ projectDisclosure('aggregates','Reported aggregates','<div class="table" tabindex="0" aria-label="Reported aggregates"><table><tbody><tr><th scope="row">Known daily values · 14 days</th><td>'+(measured.length?sum:'Unknown')+' ('+measured.length+' of 14 days)</td></tr><tr><th scope="row">Recorded proposal events</th><td>'+jobs.filter(r=>r.kind==='Proposal').length+'</td></tr><tr><th scope="row">Recorded contract events</th><td>'+jobs.filter(r=>r.kind==='Contract').length+'</td></tr><tr><th scope="row">Known credit change subtotal</th><td>'+(known.length?(delta>0?'+':'')+delta:'Unknown')+' ('+known.length+' of '+credits.length+' credit records)</td></tr><tr><th scope="row">Account balance</th><td>Unknown</td></tr></tbody></table></div>'+note('No account balance, unique jobs, income or complete activity is inferred from these local records.'))+
+ '<section class="section project-sources">'+title('Related sources')+(evidence+related('notes')+related('resources')||note('No workspace notes or resources yet.'))+'</section><section class="card project-open-tasks">'+title('Open tasks',addTask())+(tasks.map(t=>taskLine(t)).join('')||note('No open tasks.'))+'</section>';
 }
+document.addEventListener('toggle',e=>{const key=e.target.dataset?.projectSection;if(key&&route()==='analytics'&&e.target.isConnected&&db){projectSections.set(db.id+'|'+projectId+'|'+key,e.target.open);if(key==='analytics'&&e.target.open)drawPlot();}},true);
 // Resolve by the recorded IDs only. Display names and project titles can change.
 const workEntries=()=>Core.profileOf(db).log.filter(r=>r.event.work).reverse();
 const roleOf=w=>db.agents.find(a=>a.id===w.actorId);
@@ -2025,6 +2100,10 @@ document.addEventListener('submit',e=>{
     const t=db.tasks.find(x=>x.id===id);
     return saveChange('task',{...v,due:v.due||null,project:t?.project||v.project,id:id||null},focus);
   }
+  if(kind==='projectActivity'){
+    const [kind,status]=v.type.split('|');const num=k=>{if(v[k]==='')return null;if(!/^-?\d+$/.test(v[k]))throw Error('Use a whole number or leave unknown blank.');return Number(v[k]);};
+    return saveChange('projectActivity',{project:id,kind,title:v.title,status,observed:v.observed||null,source:v.source,screened:num('screened'),retained:num('retained'),delta:num('delta')},focus);
+  }
   if(kind==='catalog'){
     const next=Core.change(db,'skillStatus',{skill:id,archived:!Core.archived(db,id),confirmed:v.confirmed==='on'});
     db=await Store.current(await Store.save(db,next));closePanel();
@@ -2117,6 +2196,10 @@ document.addEventListener('click',e=>{
    case 'up':case 'down':return saveChange('move',{id:value,step:key==='up'?-1:1},'rename:'+value);
    case 'new':newEntry(value);return;
    case 'log':form('checks','Record a manual check',note(stamp(db))+'<label>Outcome'+select('result',[['','Choose outcome'],...Core.outcomes.map(x=>[x,x])],'','Outcome')+'</label>'+field('detail','What was observed?',280),'Save outcome',value);return;
+   case 'addactivity':{
+    const entries=Object.entries(Core.activityStatuses).flatMap(([kind,statuses])=>statuses.map(status=>[kind+'|'+status,kind+' · '+status]));
+    form('projectActivity','Record project activity',field('title','Activity title',100)+'<label>Activity type and status'+select('type',entries,entries[0][0],'Activity type and status')+'</label><label>Observed date (blank if unknown)<input name="observed" type="date"></label>'+field('source','Source or evidence',160)+note('Search counts only for Search; leave other numbers blank. Credit change only for Credit, with signed debit or credit. Leave unknown values blank.')+'<label>Screened<input name="screened" type="number" step="1" min="0" max="10000000"></label><label>Retained<input name="retained" type="number" step="1" min="0" max="10000000"></label><label>Credit change<input name="delta" type="number" step="1" min="-10000000" max="10000000"></label>'+note('Adds a local record only. No provider action or submission.'),'Save activity',projectId);return;
+   }
    case 'addtask':editTask();return;
    case 'task':editTask(value);return;
    case 'blocked':category='Blocked';filter='';go('board');return;

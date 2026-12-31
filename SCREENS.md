@@ -1,155 +1,177 @@
 # Regalia screenshot gallery
 
-All 22 screenshots, grouped in the dashboard’s navigation order. The captures use fictional data; there are 18 main views and four labeled additional walkthroughs. Select any image to inspect the full-size capture.
+26 actual captures from the same Regalia 0.10.0 fictional build, in workspace navigation order. Dark mode is the default tour; one Overview light alternative is included. Supplemental handoff and restore inspections are grouped with Agent Command. Select an image to see full size.
 
-[Overview](#01-overview) · [Work board](#02-work-board) · [Agent Command](#03-agent-command) · [Field notes](#04-field-notes) · [Projects](#05-projects) · [Settings](#06-settings) · [Handoff and restore](#07-local-handoff-and-restore)
+[Overview](#01-overview) · [Work board](#02-work-board) · [Field notes](#03-field-notes) · [Resources](#04-resources) · [Agent Command](#05-agent-command) · [Projects](#06-projects) · [Settings](#07-settings)
 
 ## 01 Overview
 
-### Overview
+### Overview — dark
 
-Start with the week’s progress. Compare current task counts, find blockers and choose a project to inspect.
+See progress, blockers and the next decisions across three fictional projects.
 
-[![Overview](screens/01-overview/01-demo.png)](screens/01-overview/01-demo.png)
+[![Overview — dark](screens/01-overview/01-overview-dark.png)](screens/01-overview/01-overview-dark.png)
+
+### Overview — light
+
+The same overview in the sole light-mode alternative.
+
+[![Overview — light](screens/01-overview/02-overview-light.png)](screens/01-overview/02-overview-light.png)
 
 ## 02 Work board
 
 ### Work board
 
-Check stages, owners and deadlines in one shared task list.
+Inspect task stages and owners; use project and status filters.
 
-[![Work board](screens/02-workboard/01-board.png)](screens/02-workboard/01-board.png)
+[![Work board](screens/02-work-board/03-board.png)](screens/02-work-board/03-board.png)
 
-## 03 Agent Command
+## 03 Field notes
 
-All eight tabs in app order, with the calendar and contributor details alongside their related tabs. Skills expands into five adjacent views.
+### Field notes index
 
-### Brief
+Search research and decision notes by project or finding.
 
-Review a result, inspect a blocker or prepare a scoped handoff for Dot.
-
-[![Brief](screens/03-agent-command/01-command.png)](screens/03-agent-command/01-command.png)
-
-### Log
-
-Filter work by project, assignment, current stage or reported outcome. Follow each decision to its history.
-
-[![Log](screens/03-agent-command/02-activity.png)](screens/03-agent-command/02-activity.png)
-
-### Recurring
-
-Compare the next planned day with manual checks and four reported attempts covering two known slots.
-
-[![Recurring](screens/03-agent-command/03-recurring.png)](screens/03-agent-command/03-recurring.png)
-
-### Recurring calendar (additional walkthrough)
-
-Compare June plans, manual outcomes and dated attempts. No dates are inferred from a cadence.
-
-[![Recurring calendar](screens/03-agent-command/04-calendar.png)](screens/03-agent-command/04-calendar.png)
-
-### Agents
-
-See who has reported work, which roles are only configured and why available hours remain unknown.
-
-[![Agents](screens/03-agent-command/05-roles.png)](screens/03-agent-command/05-roles.png)
-
-### Contributor detail (additional walkthrough)
-
-Follow Pip’s corrected shortlist to Rowan’s review method and limits.
-
-[![Contributor detail](screens/03-agent-command/06-actor.png)](screens/03-agent-command/06-actor.png)
-
-### Skills · Registry
-
-Open a method to see its scope, linked roles and most recent reported use.
-
-[![Skills · Registry](screens/03-agent-command/07-registry.png)](screens/03-agent-command/07-registry.png)
-
-### Skills · Usage by Task
-
-Follow one task across attempts and corrections. Each report links to its evidence.
-
-[![Skills · Usage by Task](screens/03-agent-command/08-usage.png)](screens/03-agent-command/08-usage.png)
-
-### Skills · Most Used
-
-Compare distinct tasks per skill. A retry on the same task counts once.
-
-[![Skills · Most Used](screens/03-agent-command/09-ranking.png)](screens/03-agent-command/09-ranking.png)
-
-### Skills · When to Use
-
-Choose a method for the next brief and check which roles are linked to it.
-
-[![Skills · When to Use](screens/03-agent-command/10-method.png)](screens/03-agent-command/10-method.png)
-
-### Skills · Archive
-
-Review a confirmed archive decision. Older reports remain visible and the method can be restored.
-
-[![Skills · Archive](screens/03-agent-command/11-archive.png)](screens/03-agent-command/11-archive.png)
-
-### Resources
-
-Search local reference notes by project. Open one for its contents without leaving the dashboard.
-
-[![Resources](screens/03-agent-command/12-resources.png)](screens/03-agent-command/12-resources.png)
-
-### Info & workflows
-
-Choose a decision, quality or writing workflow. Follow the role map from a request to a human decision.
-
-[![Info & workflows](screens/03-agent-command/13-workflow.png)](screens/03-agent-command/13-workflow.png)
-
-### Recovery
-
-Inspect blocked tasks and two failed checks followed by retries. A retry alone cannot close the task.
-
-[![Recovery](screens/03-agent-command/14-recovery.png)](screens/03-agent-command/14-recovery.png)
-
-## 04 Field notes
-
-### Field notes
-
-Search the three studies and compare editions of the corrected market scan.
-
-[![Field notes](screens/04-field-notes/01-journal.png)](screens/04-field-notes/01-journal.png)
+[![Field notes index](screens/03-field-notes/04-index.png)](screens/03-field-notes/04-index.png)
 
 ### Research report
 
-See why only three of 40 saved rows earned a closer look. Read the reviewer’s checks before deciding whether to draft a scope.
+Read the corrected market scan, finding, review and evidence.
 
-[![Research report](screens/04-field-notes/02-edition.png)](screens/04-field-notes/02-edition.png)
+[![Research report](screens/03-field-notes/05-report.png)](screens/03-field-notes/05-report.png)
 
-## 05 Projects
+## 04 Resources
 
-### Project 1 · Daily screening
+### Workspace Resources
 
-Follow the shortlist from its daily activity chart to open tasks, research and the next decision.
+Find inline reference material by project in the shared Resources view.
 
-[![Project 1 · Daily screening](screens/05-projects/01-arc.png)](screens/05-projects/01-arc.png)
+[![Workspace Resources](screens/04-resources/06-library.png)](screens/04-resources/06-library.png)
 
-## 06 Settings
+## 05 Agent Command
 
-### Settings and recovery
+### Brief
 
-Change Dot’s name, switch theme, reorder projects or inspect the recovery options for this workspace.
+Focus on reported work, attention and the next human decision.
 
-[![Settings and recovery](screens/06-settings/01-preferences.png)](screens/06-settings/01-preferences.png)
+[![Brief](screens/05-agent-command/07-brief.png)](screens/05-agent-command/07-brief.png)
 
-## 07 Local handoff and restore
+### Inspect a local handoff
 
-### Inspect a local handoff (additional walkthrough)
+Inspect a scoped fictional proposal before recording its result; completion is separate.
 
-Compare a suggested paper choice with the brief. Recording the proposal still leaves the decision with you.
+[![Inspect a local handoff](screens/05-agent-command/08-handoff.png)](screens/05-agent-command/08-handoff.png)
 
-[![Inspect a local handoff](screens/07-handoff-and-restore/01-diff.png)](screens/07-handoff-and-restore/01-diff.png)
+### Log
 
-### Restore and continue (additional walkthrough)
+Filter recorded requests, reports, attempts and human decisions.
 
-After a separate backup restore, Willow inherits the approved paper choice and the unresolved print date. A new handoff uses the new workspace ID.
+[![Log](screens/05-agent-command/09-log.png)](screens/05-agent-command/09-log.png)
 
-[![Restore and continue](screens/07-handoff-and-restore/02-takeover.png)](screens/07-handoff-and-restore/02-takeover.png)
+### Recurring
 
-All projects and contributions are fictional. The captures use a controlled rehearsal clock. Overview follows a manual task edit. Archive follows a confirmed catalog change. A new demo starts with the original records. Project 1 is the representative project detail. [Navigation map](GUIDE.md) · [Local preview](Preview.html)
+Compare plans with reported attempts. Unknown expected slots are not invented.
+
+[![Recurring](screens/05-agent-command/10-recurring.png)](screens/05-agent-command/10-recurring.png)
+
+### Recurring calendar
+
+See dated plans and attempts; unknown timing stays separate.
+
+[![Recurring calendar](screens/05-agent-command/11-calendar.png)](screens/05-agent-command/11-calendar.png)
+
+### Agents
+
+Distinguish coordinator and delegate roles from actual reported contributions.
+
+[![Agents](screens/05-agent-command/12-agents.png)](screens/05-agent-command/12-agents.png)
+
+### Contributor detail
+
+Follow a named contributor to independent review and its evidence.
+
+[![Contributor detail](screens/05-agent-command/13-contributor.png)](screens/05-agent-command/13-contributor.png)
+
+### Skills · Registry
+
+See the skill catalog, guidance and reported use—not inferred invocations.
+
+[![Skills · Registry](screens/05-agent-command/14-skills-registry.png)](screens/05-agent-command/14-skills-registry.png)
+
+### Skills · Usage by Task
+
+Trace a method to the tasks and reports that support its use.
+
+[![Skills · Usage by Task](screens/05-agent-command/15-skills-usage.png)](screens/05-agent-command/15-skills-usage.png)
+
+### Skills · Most Used
+
+Compare distinct tasks with reported skill use.
+
+[![Skills · Most Used](screens/05-agent-command/16-skills-ranking.png)](screens/05-agent-command/16-skills-ranking.png)
+
+### Skills · When to Use
+
+Find which method fits the next assignment.
+
+[![Skills · When to Use](screens/05-agent-command/17-skills-method.png)](screens/05-agent-command/17-skills-method.png)
+
+### Skills · Archive
+
+Review a confirmed reversible archive decision with history preserved.
+
+[![Skills · Archive](screens/05-agent-command/18-skills-archive.png)](screens/05-agent-command/18-skills-archive.png)
+
+### Command Resources · Reference detail
+
+Open a particular fictional test reference from Agent Command Resources.
+
+[![Command Resources · Reference detail](screens/05-agent-command/19-resources.png)](screens/05-agent-command/19-resources.png)
+
+### Info & workflows
+
+Review who does what and the decision gates for a workflow.
+
+[![Info & workflows](screens/05-agent-command/20-workflows.png)](screens/05-agent-command/20-workflows.png)
+
+### Recovery
+
+Inspect blocked tasks, failed checks and their recorded retries.
+
+[![Recovery](screens/05-agent-command/21-recovery.png)](screens/05-agent-command/21-recovery.png)
+
+### Inspect verified backup
+
+Inspect a verified fictional backup before creating a separate copy. No restore has been completed in this view.
+
+[![Inspect verified backup](screens/05-agent-command/22-restore.png)](screens/05-agent-command/22-restore.png)
+
+## 06 Projects
+
+### Project 1 · Overview and analytics
+
+Inspect one representative project, its next action and reported chart.
+
+[![Project 1 · Overview and analytics](screens/06-projects/23-project.png)](screens/06-projects/23-project.png)
+
+### Project 1 · Proposal, contract and search records
+
+Review recorded proposal, contract and credit events and the distinct search reports; unknown values are not zero.
+
+[![Project 1 · Proposal, contract and search records](screens/06-projects/24-proposal.png)](screens/06-projects/24-proposal.png)
+
+## 07 Settings
+
+### Snapshot details
+
+Inspect the local workspace revision, identity and counts.
+
+[![Snapshot details](screens/07-settings/25-snapshot.png)](screens/07-settings/25-snapshot.png)
+
+### Settings
+
+Change the default Dot display name, appearance and project order within a workspace.
+
+[![Settings](screens/07-settings/26-settings.png)](screens/07-settings/26-settings.png)
+
+All data, people and contributions are fictional. Local handoff/backup inspection uses a separate fictional local workspace. Archive follows one confirmed change; no actual skill or provider action occurred. [Navigation map](GUIDE.md) · [Local preview](Preview.html)

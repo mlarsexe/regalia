@@ -1,6 +1,16 @@
+# Candidate project activity verification
+
+Regalia 0.10.0 runtime and gallery review. Two independent clean-source builds and build verification returned entry SHA-256 2b29b188652b7dd7df45194df4915b53b7a4af9a8eeb6557d9e24b7a1966d1f7. Restricted Node tests: 8 core, 6 exchange, 5 records (19 existing), plus 4 activity groups passed. New tests cover unchanged old snapshot, explicit append, invalid schema/status/date/count/credit/reference refusals, unknown vs zero, fictional scope and unchanged single-task handoff scope. One offline headless Edge parity phase passed 45 checks using temporary fictional storage: order, default-open, native keyboard focus, flat static blocks and nested analytics surfaces, toggle behavior, chart controls, unrelated project suppression, local activity creation, unknown date and partial credits, old/new backup inspection, separate restore and original preserved, and network/CSP refusals. A first run detected a test setup that attempted revision-two creation; corrected the harness to create revision one and then save. No runtime correction was needed. The temporary diagnostic and test profile were removed. Run the focused phase with REGALIA_PARITY_ONLY=1; it is a QA harness, not a screenshot gallery. Existing historical full browser suite below was not rerun. Actual native Windows support is deferred.
+
+## Gallery evidence
+
+26 actual fictional captures, 25 Dark and one Light Overview, each 1440 × 1500, tied to the exact unchanged 0.10.0 entry. Independent visual and OCR review passed all 26 images; zero privacy-pattern hits and zero PNG metadata properties were found. This reduces exposure risk without certifying security. No contact sheets, raw scene records, private data or temporary test output are distributed.
+
+## Historical baseline evidence
+
 # Regalia · preview 09 with edition 08 runtime
 
-**Local preview with fictional examples.** Entry SHA-256 `b918170d5bc2dcd0b20e70ec6f93400aa314e5f206d5de452bd94f3faa271e56`. See [verification commands](README.md), [navigation map](GUIDE.md) and [22-screen gallery](Preview.html). The manifest lists every other file in the archive.
+**Local preview with fictional examples.** Entry SHA-256 `b918170d5bc2dcd0b20e70ec6f93400aa314e5f206d5de452bd94f3faa271e56`. See [verification commands](README.md), [navigation map](GUIDE.md) and the historical 22-screen gallery from the previous release. The manifest lists every other file in the archive.
 
 ## Preview 09 scope
 

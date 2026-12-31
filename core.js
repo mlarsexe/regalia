@@ -18,6 +18,7 @@ const Core=(()=>{
  }
  function day(x){need(typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x),'Use a calendar date from 2000 to 2099.');instant(x+'T00:00:00.000Z');}
  const stages=['Ready','In progress','Blocked','Done'], outcomes=['Reviewed','Skipped','Needs review','Failed'];
+ const activityStatuses=Object.freeze({Search:Object.freeze(['Screened','Unavailable']),Proposal:Object.freeze(['Draft','Submitted','Accepted','Rejected','Withdrawn','Unknown']),Contract:Object.freeze(['Waiting','Active','Completed','Cancelled','Unknown']),Credit:Object.freeze(['Credit','Debit','Unknown'])});
  const validDigest=h=>typeof h==='string'&&/^[0-9a-f]{64}$/.test(h);
  const profileOf=w=>w.assistant||{name:'Dot',origins:[],log:[]};
  const latest=(w,task)=>profileOf(w).log.findLast(rec=>rec.event.task===task)?.event;
@@ -128,7 +129,7 @@ const Core=(()=>{
  const archived=(w,skill)=>w.skillChanges?.findLast(c=>c.skill===skill)?.archived===true;
  function check(w){
    const hasAssistant=Object.hasOwn(w,'assistant');
-   shape(w,'schema id mode name at revision theme density day historyFrom projects tasks routines checks skills agents notes resources'+(hasAssistant?' assistant':'')+(Object.hasOwn(w,'skillChanges')?' skillChanges':''));
+   shape(w,'schema id mode name at revision theme density day historyFrom projects tasks routines checks skills agents notes resources'+(hasAssistant?' assistant':'')+(Object.hasOwn(w,'skillChanges')?' skillChanges':'')+(Object.hasOwn(w,'projectActivity')?' projectActivity':''));
    need(w.schema===1 && validId(w.id) && ['demo','local'].includes(w.mode)&&Number.isSafeInteger(w.revision)&&w.revision>=1);
    need(['Light','Dark'].includes(w.theme)&&['comfortable','compact'].includes(w.density));
    text(w.name,60);instant(w.at);day(w.day);day(w.historyFrom);need(w.historyFrom<=w.day);
@@ -225,6 +226,26 @@ const Core=(()=>{
    list(w.resources,'project name kind body',r=>{
      need(projects.has(r.project));text(r.name);text(r.kind,48);text(r.body,800,true);
    });
+   if(Object.hasOwn(w,'projectActivity')){
+     const a=w.projectActivity;shape(a,'version records');need(a.version===1,'Unsupported project activity version.');
+     const count=v=>v===null||Number.isSafeInteger(v)&&v>=0&&v<=10000000;
+     list(a.records,'project kind title status observed source screened retained delta',r=>{
+       need(projects.has(r.project)&&Object.hasOwn(activityStatuses,r.kind)&&activityStatuses[r.kind].includes(r.status),'Invalid project activity status or project.');
+       text(r.title,100);text(r.source,160);
+       if(r.observed!==null){day(r.observed);need(r.observed<=w.day,'Activity date is in the future.');}
+       need(count(r.screened)&&count(r.retained));
+       if(r.kind==='Search'){
+         need(r.delta===null&&(r.screened===null?r.retained===null:r.retained===null||r.retained<=r.screened));
+         if(r.status==='Unavailable')need(r.screened===null&&r.retained===null);
+       }else{
+         need(r.screened===null&&r.retained===null);
+         if(r.kind==='Credit'){
+           need(r.delta===null||Number.isSafeInteger(r.delta)&&Math.abs(r.delta)<=10000000);
+           need(r.status==='Unknown'?r.delta===null:r.delta!==null&&(r.status==='Credit'?r.delta>=0:r.delta<=0));
+         }else need(r.delta===null);
+       }
+     },400);
+   }
    checkContributions(w,ids);
    return w;
  }
@@ -250,7 +271,23 @@ const Core=(()=>{
      if(last&&result)w.checks.push({id:uid(),rule:id,date:last,result,detail:observation});
      return {...r,id,project:bind(r.project)};
    });
-   if(mode==='demo')populateStudio(w);
+   if(mode==='demo'){
+     populateStudio(w);
+     const p=bind('arc'),src='Fictional example: earlier June activity, separate from the current shortlist';
+     const row=(kind,title,status,observed,delta=null,screened=null,retained=null,source=src)=>({id:uid(),project:p,kind,title,status,observed,source,screened,retained,delta});
+     w.projectActivity={version:1,records:[
+       row('Search','Saved brief reconciliation','Screened','2026-06-14',null,36,3,'Fictional June 8–14 corrected shortlist: 40 rows, 4 duplicates'),
+       row('Search','Follow-up availability check','Unavailable',null,null,null,null,'Fictional: no confirmed date or source result'),
+       row('Proposal','Inventory review brief','Submitted','2026-06-04'),
+       row('Proposal','Reference index brief','Rejected','2026-06-03'),
+       row('Proposal','Layout review brief','Accepted','2026-06-02'),
+       row('Contract','Layout review deliverable','Completed','2026-06-07'),
+       row('Contract','Inventory review agreement','Unknown',null),
+       row('Credit','Earlier sample allowance','Credit','2026-06-01',20),
+       row('Credit','Inventory review proposal','Debit','2026-06-04',-4),
+       row('Credit','Reference index proposal','Unknown','2026-06-03')
+     ]};
+   }
    return check(w);
  }
  function populateStudio(w){
@@ -324,6 +361,9 @@ const Core=(()=>{
      if(v.id!==null)need(task.project===v.project);
      Object.assign(task,{...v,id:task.id,doneOn});if(v.id===null)w.tasks.unshift(task);
      if(latest(w,task.id))record(w,manual(w,task.id,'edited','Workboard edit · '+v.stage,'Manual status or scope change. Earlier review no longer applies.'));
+   }else if(type==='projectActivity'){
+     shape(v,'project kind title status observed source screened retained delta');
+     (w.projectActivity??={version:1,records:[]}).records.unshift({...v,id});
    }else if(type==='skillStatus'){
      shape(v,'skill archived confirmed');
      need(v.confirmed===true&&v.archived!==archived(w,v.skill),'Review the current skill status first.');
@@ -361,6 +401,6 @@ const Core=(()=>{
    if(type==='routines')w.routines.sort((a,b)=>(a.next||'z').localeCompare(b.next||'z'));
    return check(w);
  }
- return Object.freeze({create,check,change,decode,calendar,archived,validId,validDigest,profileOf,latest,playbook,eventShape,stages:Object.freeze(stages),outcomes:Object.freeze(outcomes)});
+ return Object.freeze({create,check,change,decode,calendar,archived,validId,validDigest,profileOf,latest,playbook,eventShape,activityStatuses,stages:Object.freeze(stages),outcomes:Object.freeze(outcomes)});
 })();
 if(typeof module!=='undefined')module.exports=Core;

@@ -13,18 +13,22 @@
 
 | Where | Visible order or controls | What changes |
 | --- | --- | --- |
-| Workspace | Overview → Work board → Agent command → Field notes → Resources | Overview has progress and blockers. The board filters by project and status. Field notes searches evidence. Both Resources links use the same reference list. |
-| Projects | Project 1 → Project 2 → Project 3 in the demo | A project opens its overview, chart or table, related sources and open tasks. The selector and browser Back and Forward use project IDs. Your own projects follow Settings order and can start empty. |
+| Workspace | Overview → Work board → Field notes → Resources → Agent Command | Overview has progress and blockers. Work board filters by project and status. Field notes searches evidence. Both Resources links use the same reference list. |
+| Projects | Project 1 → Project 2 → Project 3 in the demo | Static Next action, open-by-default Analytics overview, Jobs & contract delivery when applicable, Search reports, All metrics, Reported aggregates, and static Related sources. Project selection and Settings order retain stable IDs. |
 | Sidebar bottom | Snapshot details → Settings → local status | Inspect the short workspace ID, counts and save time. Manage appearance, names, order, backup and switching in Settings. |
 | Top right | Updates → theme | Inspect recent events and reread the selected local save using Refresh saved workspace. No source query occurs. |
 | Agent command | Brief → Log → Recurring → Agents → Skills → Resources → Info & workflows → Recovery | Open an assignment, filter history, inspect reports and plan recovery. The highlighted tab is the current view. |
 | Skills | Registry → Usage by Task → Most Used → When to Use → Archive | Open a skill for details and a confirmation step. Archive excludes future links and new claims. Restoration re-enables those uses. Both preserve existing evidence. |
 
-The mobile menu follows the same order. The first project detail is the only project page featured in the [gallery](Preview.html). The other two still work. The sidebar and command links share the same tasks and references. Temporary filters reset when switching workspaces.
+The mobile menu follows the same order. The [gallery](Preview.html) shows the current fictional workspace; Project 1 supplies the representative project and activity views. The other projects remain available. The sidebar and command links share the same tasks and references. Temporary filters reset when switching workspaces.
 
 **Reading the evidence.** A skill is counted once per distinct task with a matching report. A blocked task or a superseded edition may contribute evidence of use. Invocation counts and available staffing hours are unknown. Log stage filters describe current task state. Event filters select the original report or decision. Use History for the sequence.
 
 **Recurring and recovery.** List opens first. Calendar shows supplied plan dates, manual dates and UTC attempt dates. Unknown plan timing remains separate. No free-text pattern is expanded. Recovery matches retries in saved order only for the same task, routine and known slot. An unpaired attempt stays separate. Open the history before editing a blocked task or reviewing a proposed result. The app never performs a retry itself.
+
+## Record project activity
+
+Open a project and choose Record activity. Select Search, Proposal, Contract or Credit and its reported status. Enter source and date; leave unknown date or numbers blank. Search counts are screened and retained, and credit changes use signed numbers. Saved rows are local reports, not external submissions or verified account balances. Project-wide activity stays outside the scoped task handoff.
 
 ## A first project in five steps
 
@@ -38,7 +42,7 @@ The mobile menu follows the same order. The first project detail is the only pro
 
 The overview counts tasks currently marked Done by their completion day. It is a snapshot, so reopening an old task can change an earlier total. Local work uses UTC calendar days. Due days are calendar labels. The demo clock stays fixed even after reopening. Save times are real UTC instants.
 
-Seeded projects show distinct fictional measures under their project names. These are independent of task edits. New projects use completed tasks instead. Days before coverage begins are unknown. Values are summed only within a single measure, gaps stay visible, and comparisons require two complete weeks. No business metrics are collected.
+Seeded projects show distinct fictional measures under their project names. These are independent of task edits. New projects use completed tasks instead. Days before coverage begins are unknown. Values are summed only within a single measure, gaps stay visible, and comparisons require two complete weeks. No business metrics are collected automatically. Project activity can be recorded manually with a reported source and date.
 
 ## When device time goes backward
 
@@ -52,6 +56,6 @@ Read the saved sequence in Agent Command or task History. A later decision can s
 | No verified prior version | No usable predecessor is present. Use an inspected local backup if available. Do not reset another instance. |
 | Current version unreadable | Confirm the affected workspace. The recovery action restores only its verified predecessor. No undo is offered immediately afterward. |
 | Storage unavailable or full | Avoid repeated writes. Check the browser profile and available local storage without clearing site data. If possible, preserve a local backup. |
-| Backup rejected | Use a file produced by this version’s local backup action. Editing, reformatting or exporting the fictional sample is not supported for import. Never bypass a mismatch. |
+| Backup rejected | Use a compatible earlier or current local backup. Activity-bearing snapshots require a projectActivity v1 reader. Editing, reformatting or exporting the fictional sample is not supported for import. Never bypass a mismatch. |
 
 This candidate does not delete workspaces, merge backups, edit existing reference entries or support shared collaboration. The same browser profile can access its saved workspaces. Keep trial material non-sensitive.

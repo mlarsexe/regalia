@@ -2,7 +2,7 @@
 (async()=>{
  const phase=location.hash.slice(1),pulse=setInterval(()=>{},10);
  // Isolated rehearsal only. Assign each fresh browser process its own synthetic ten-minute window.
- const sequence='first create restart demo chart board narrow zoom recover snapshot command brief diff proposal approve decision receipt takeover arc folio grove roles role skill recurring research resources preferences logbook phone actor registry journal edition activity calendar usage ranking method workflow recovery archive paths typed clock catalog'.split(' ');
+ const sequence='first create restart demo chart board narrow zoom recover snapshot command brief diff proposal approve decision receipt takeover arc folio grove roles role skill recurring research resources preferences logbook phone actor registry journal edition activity calendar usage ranking method workflow recovery archive paths typed clock catalog parity'.split(' ');
  const RealDate=globalThis.Date;
  let clockMs=RealDate.parse('2026-06-14T09:00:00.000Z')+sequence.indexOf(phase)*600000;
  globalThis.Date=class CaptureDate extends RealDate{
@@ -40,7 +40,7 @@
  function navOrder(){
    const names=(sel,r=document)=>[...r.querySelectorAll(sel)].map(a=>a.textContent.trim());
    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-   const order=['Overview','Work board','Agent command','Field notes','Resources'];
+   const order=['Overview','Work board','Field notes','Resources','Agent Command'];
    const pages=['Brief','Log','Recurring','Agents','Skills','Resources','Info & workflows','Recovery'];
    ok(same(names('#rail nav[aria-label="Workspace"] a'),order)&&same(names('#rail .bottom .nav'),['Snapshot details','Settings'])&&!!$('#rail .bottom .nav+.localstatus'),'workspace / footer order');
    ok(same(names('#rail .projectnav'),db.projects.map(p=>p.name))&&same(names('#top button:not([data-do=menu])').slice(0,1),['Updates'])&&$('#top .link+button')?.dataset.do.startsWith('theme:'),'project and header order');
@@ -71,7 +71,7 @@
  const titleX='<img src=x onerror=alert(1)> & " <svg> </script>';
  const w1='Field workshop',w2='Demo studio';
  const width=()=>document.documentElement.scrollWidth<=innerWidth+1;
- function finish(pass,msg){
+ function finish(pass,msg){document.documentElement.dataset.qaResult=pass?"PASS":"FAIL";document.documentElement.dataset.qaCount=String(count);document.documentElement.dataset.qaMessage=msg||"";
    clearInterval(pulse);$('#notice').textContent='';window.scrollTo(0,0);
    if(!pass&&panel.open)panel.close();
    const c=document.createElement('canvas');c.width=pass?2:1300;c.height=pass?1:48;
@@ -428,6 +428,34 @@
    await reject(()=>Store.apply(prior,JSON.stringify(rebased),true),'retired duplicate after rebase');
    const restored=await Store.rollback(prior);enter(restored);
    ok((await Store.apply(restored,file,true)).replay&&db.assistant.log.at(-1).event.id===accepted.id,'restore retains original receipt');
+  }else if(phase==='parity'){
+   enter(await Store.create(Core.create('Parity fictional','demo')));
+   await nav('analytics');const keys=()=>[...content.querySelectorAll('details[data-project-section]')].map(x=>x.dataset.projectSection);
+   ok(JSON.stringify(keys())===JSON.stringify(['analytics','jobs','search','metrics','aggregates']),'section order');
+   ok([...content.querySelectorAll('details[data-project-section]')].every(x=>x.open),'default open');
+   ok($('.project-action h2').textContent==='Next action'&&$('.project-sources h2').textContent==='Related sources','static action and sources');
+   const plain=e=>{const c=getComputedStyle(e);return c.backgroundColor==='rgba(0, 0, 0, 0)'&&c.borderTopWidth==='0px'&&c.borderRadius==='0px'&&c.boxShadow==='none';};
+   ok(plain($('.project-action'))&&plain($('.project-sources')),'static outer blocks flat');
+   ok([...document.querySelectorAll('details[data-project-section=analytics] .card')].every(plain),'analytics inner surfaces flat');
+   ok($('details[data-project-section=analytics] summary').tabIndex===0,'native disclosure keyboard focus');
+   ok(content.textContent.includes('+16 (2 of 3 credit records)')&&content.textContent.includes('Account balance')&&content.textContent.includes('Unknown'),'credit known subset and unknown');
+   const first=$('details[data-project-section=analytics]');first.open=false;await wait(()=>!first.open,'closed');
+   first.querySelector('summary').click();await wait(()=>first.open&&!!$('.chart'),'reopened');
+   await action('range:14 days');ok($('.chartbox')&&keys()[0]==='analytics','neighbor chart controls');
+   input('pick',db.projects[1].id);await wait(()=>projectId===db.projects[1].id,'project selection');
+   ok(!keys().includes('jobs')&&keys().length===4,'no jobs for unrelated project');
+   await nav('agents');await nav('skills');ok(!!$('.commandbar'),'command navigation');
+   let l=await Store.create(Core.create('Parity local','local'));l=await Store.save(l,Core.change(l,'project',{name:'Project 1',lead:'Editor'}));
+   enter(l);const old=await Store.backup(db),oldId=db.id,prior=await Store.inspect(old);
+   ok(!prior.projectActivity&&prior.id===oldId,'old backup shape still readable');
+   await nav('analytics');await form('addactivity',{title:'Fictional debit',type:'Credit|Debit',source:'Manual fictional receipt',delta:'-5'});
+   ok(db.projectActivity.records.length===1&&db.projectActivity.records[0].observed===null&&db.projectActivity.records[0].delta===-5,'manual record saves unknown date and signed delta');
+   const extended=await Store.backup(db),read=await Store.inspect(extended);
+   ok(read.projectActivity.records[0].delta===-5,'new backup retains activity');
+   const newer=await Store.importNew(extended,'Restored parity');ok(newer.id!==oldId&&newer.projectActivity.records[0].id===read.projectActivity.records[0].id,'restore separate exact activity identity');
+   const older=await Store.importNew(old,'Restored older');ok(older.id!==oldId&&!older.projectActivity,'older restore does not infer activity');
+   ok((await Store.load(oldId)).projectActivity.records.length===1,'original remains intact');
+   enter(await Store.load(oldId));navOrder();
   }else if(["arc","folio","grove","roles","role","skill","recurring","research","resources","preferences","logbook","phone","actor","registry","journal","edition","activity","calendar","usage","ranking","method","workflow","recovery","archive","paths","diff","approve","receipt"].includes(phase)){
    if(phase==='receipt'){
      await open('Sample publishing lab');const t=db.tasks[0];
@@ -444,7 +472,7 @@
        await wait(()=>route()==='analytics'&&$('.chart'),'project route');
        ok(content.textContent.includes(p.metric)&&content.textContent.includes(db.notes[i].decision),'project context');
        ok(content.textContent.includes(db.resources[i].name)&&content.textContent.includes(db.notes[i].name),'scoped evidence');
-       ok(content.querySelectorAll('.line[data-do^="task:"]').length===db.tasks.filter(t=>t.stage!=='Done'&&t.project===p.id).length,'project actions');
+       ok(content.querySelectorAll('.project-open-tasks .line[data-do^="task:"]').length===db.tasks.filter(t=>t.stage!=='Done'&&t.project===p.id).length,'project actions');
      }else if(['roles','role','skill'].includes(phase)){
        await nav('agents');ok(content.textContent.includes('Primary coordinator')&&content.textContent.includes('Dot')&&content.textContent.includes('Pip'),'primary and roles');
        if(phase==='role'){await action('agents:0');ok(panel.textContent.includes('Qualify freelance'),'role context');}

@@ -241,3 +241,17 @@ tbody th {position:static;background:var(--panel);font-weight:500}
 @media(max-width:650px){#top .mobile b,#top .link svg{display:none}#top .row{gap:3px}#top{padding-inline:8px}#top .link{font-size:13px}}
 @media(max-width:410px){#top .tag{display:none}}
 .localstatus{padding:12px;border-top:1px solid var(--border)}.localstatus .creator-credit{margin:4px 0 0}.localstatus small:first-child:before{display:inline-block;content:"";width:7px;height:7px;border-radius:10px;background:var(--good);margin-right:7px}#top .mobile b{display:inline}#top .mobile{min-width:0}@media(max-width:350px){#top .mobile b{display:none}}
+
+/* Project panels: shared disclosure header, default open. Static decision and source blocks remain visible. */
+.project-disclosure{padding:0;overflow:hidden}
+.project-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:16px 20px;list-style:none}
+.project-disclosure>summary::-webkit-details-marker{display:none}
+.project-disclosure[open]>summary{border-bottom:1px solid var(--border)}
+.project-disclosure[open]>summary svg{transform:rotate(90deg)}
+.project-disclosure>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+.project-section-body{padding:16px 20px;display:grid;gap:14px;min-width:0}
+.project-action,.project-sources{padding:6px 0;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0}
+.project-disclosure[data-project-section="analytics"]>.project-section-body .card{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.project-section-body .table{max-width:100%;overflow:auto}
+.project-section-body th[scope=row]{text-align:left}
+@media(max-width:600px){.project-disclosure>summary,.project-section-body{padding:12px}}

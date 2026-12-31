@@ -132,7 +132,7 @@ const Store=(()=>{
     if(packet.format==='daymark-backup-2'){
       need(Object.keys(packet).join(',')==='format,operations,payload,sha256'&&JSON.stringify(packet.operations)===JSON.stringify(Core.playbook())&&sha256===await digest(JSON.stringify(body)),'Backup contract or checksum mismatch.');
     }else need(packet.format==='daymark-backup-1'&&Object.keys(packet).join(',')==='format,payload,sha256'&&sha256===await digest(packet.payload),'Backup format or checksum mismatch.');
-    const w=Core.decode(packet.payload);if(packet.format==='daymark-backup-1')need(!w.assistant);need(w.mode==='local','Demo imports are not allowed.');return w;
+    const w=Core.decode(packet.payload);if(packet.format==='daymark-backup-1')need(!w.assistant&&!w.projectActivity);need(w.mode==='local','Demo imports are not allowed.');return w;
   }
   async function importNew(raw,name){
     const w=await inspect(raw);
